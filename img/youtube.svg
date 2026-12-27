@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="YouTube">
+  <rect width="32" height="32" rx="6" fill="#C59045"/>
+  <rect x="4" y="8" width="24" height="16" rx="5" fill="#14293D"/>
+  <polygon points="13,11.5 13,20.5 21,16" fill="#FFFFFF"/>
+</svg>

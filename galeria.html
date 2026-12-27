@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galería dinámica de los relojes Chirveches Watches, con filtros por categoría y visor ampliado.">
+  <title>Galería | Chirveches Watches</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/galeria.js" defer></script>
+</head>
+<body>
+  <!-- Barra de navegación fija: logo, nombre y página activa resaltada -->
+  <header class="barra-navegacion">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img src="img/logo.svg" alt="Logotipo de Chirveches Watches" width="42" height="42">
+        <span>Chirveches Watches</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="galeria.html" class="activo" aria-current="page">Galería</a></li>
+          <li><a href="presupuesto.html">Presupuesto</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="seccion" aria-labelledby="titulo-galeria">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h1 id="titulo-galeria">Galería de relojes</h1>
+          <p>Explora nuestro catálogo: las tarjetas se generan dinámicamente con JavaScript, puedes filtrar por categoría y pulsar cualquier imagen para ampliarla.</p>
+        </div>
+
+        <!-- Botones de filtrado dinámico -->
+        <div class="filtros" role="group" aria-label="Filtrar relojes por categoría">
+          <button type="button" class="filtro activo" data-categoria="Todos">Todos</button>
+          <button type="button" class="filtro" data-categoria="Clásicos">Clásicos</button>
+          <button type="button" class="filtro" data-categoria="Deportivos">Deportivos</button>
+          <button type="button" class="filtro" data-categoria="Limitadas">Limitadas</button>
+        </div>
+
+        <!-- Contenedor rellenado por js/galeria.js -->
+        <div id="galeria-dinamica"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Visor ampliado de la galería -->
+  <div class="ventana" id="ventana-imagen" role="dialog" aria-modal="true" aria-label="Vista ampliada del reloj seleccionado">
+    <button type="button" class="cerrar" id="cerrar-ventana" aria-label="Cerrar imagen ampliada">&times;</button>
+    <img id="imagen-ampliada" src="img/atlas.svg" alt="Vista ampliada de un reloj Chirveches" width="300" height="400">
+    <p id="pie-ampliado"></p>
+  </div>
+
+  <!-- Pie de página obligatorio: redes sociales, dirección y aviso legal -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-contenido">
+        <div>
+          <h2>Chirveches Watches</h2>
+          <address>
+            Gran Vía, 28<br>
+            28013 Madrid, España<br>
+            <a href="tel:+34911234567">+34&nbsp;911&nbsp;234&nbsp;567</a><br>
+            <a href="mailto:info@chirvecheswatches.es">info@chirvecheswatches.es</a>
+          </address>
+        </div>
+        <div>
+          <h3>Redes sociales</h3>
+          <ul class="redes">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="img/facebook.svg" alt="Logotipo de Facebook" width="26" height="26"></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="img/instagram.svg" alt="Logotipo de Instagram" width="26" height="26"></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="img/youtube.svg" alt="Logotipo de YouTube" width="26" height="26"></a></li>
+          </ul>
+          <p>Síguenos para conocer novedades y ediciones limitadas.</p>
+        </div>
+        <div id="aviso-legal">
+          <h3>Aviso legal</h3>
+          <p>Chirveches Watches es un sitio web de demostración realizado como trabajo final del módulo de JavaScript Avanzado. Los productos, precios, dirección y datos de contacto son ficticios.</p>
+        </div>
+      </div>
+      <p class="pie-inferior">&copy; 2026 Chirveches Watches · Sergio Chirveches · <a href="#aviso-legal">Aviso legal</a></p>
+    </div>
+  </footer>
+</body>
+</html>

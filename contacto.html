@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Datos de contacto, ubicación y cálculo de ruta hasta Chirveches Watches en Madrid mediante OpenStreetMap.">
+  <title>Contacto | Chirveches Watches</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/mapa.js" defer></script>
+</head>
+<body>
+  <!-- Barra de navegación fija: logo, nombre y página activa resaltada -->
+  <header class="barra-navegacion">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img src="img/logo.svg" alt="Logotipo de Chirveches Watches" width="42" height="42">
+        <span>Chirveches Watches</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="presupuesto.html">Presupuesto</a></li>
+          <li><a href="contacto.html" class="activo" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="seccion" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h1 id="titulo-contacto">Contacto y ubicación</h1>
+          <p>Estamos en el corazón de Madrid. Consulta nuestra ubicación en el mapa dinámico y calcula la ruta desde tu posición hasta la tienda.</p>
+        </div>
+
+        <div class="contacto-layout">
+          <div>
+            <h2>Datos de la empresa</h2>
+            <ul class="datos-empresa">
+              <li><strong>Nombre:</strong> Chirveches Watches, S.L.</li>
+              <li><strong>Dirección:</strong> Gran Vía, 28 · 28013 Madrid, España</li>
+              <li><strong>Teléfono:</strong> <a href="tel:+34911234567">+34&nbsp;911&nbsp;234&nbsp;567</a></li>
+              <li><strong>Correo:</strong> <a href="mailto:info@chirvecheswatches.es">info@chirvecheswatches.es</a></li>
+              <li><strong>Horario:</strong> De lunes a sábado, de 10:00 a 20:00</li>
+            </ul>
+            <p>El taller está abierto al público el primer sábado de cada mes para mostrar el montaje y el mantenimiento de los calibres automáticos.</p>
+            <p><a class="boton" href="presupuesto.html">Solicitar presupuesto</a></p>
+          </div>
+
+          <div>
+            <h2>Mapa y cálculo de ruta</h2>
+            <!-- Mapa dinámico (Leaflet + OpenStreetMap) -->
+            <section id="mapa" aria-label="Mapa dinámico con la ubicación de la tienda"></section>
+            <div class="ruta-controles">
+              <button type="button" class="boton secundario" id="ubicacion-cliente">Usar mi ubicación</button>
+              <label for="latitud">Latitud</label>
+              <input type="number" id="latitud" name="latitud" step="any" placeholder="40.4167">
+              <label for="longitud">Longitud</label>
+              <input type="number" id="longitud" name="longitud" step="any" placeholder="-3.7033">
+              <button type="button" class="boton" id="calcular-ruta">Calcular ruta</button>
+            </div>
+            <p class="estado-ruta" id="estado-ruta" role="status">Pulsa «Usar mi ubicación» o introduce unas coordenadas para trazar la ruta hasta Gran Vía 28, Madrid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página obligatorio: redes sociales, dirección y aviso legal -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-contenido">
+        <div>
+          <h2>Chirveches Watches</h2>
+          <address>
+            Gran Vía, 28<br>
+            28013 Madrid, España<br>
+            <a href="tel:+34911234567">+34&nbsp;911&nbsp;234&nbsp;567</a><br>
+            <a href="mailto:info@chirvecheswatches.es">info@chirvecheswatches.es</a>
+          </address>
+        </div>
+        <div>
+          <h3>Redes sociales</h3>
+          <ul class="redes">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="img/facebook.svg" alt="Logotipo de Facebook" width="26" height="26"></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="img/instagram.svg" alt="Logotipo de Instagram" width="26" height="26"></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="img/youtube.svg" alt="Logotipo de YouTube" width="26" height="26"></a></li>
+          </ul>
+          <p>Síguenos para conocer novedades y ediciones limitadas.</p>
+        </div>
+        <div id="aviso-legal">
+          <h3>Aviso legal</h3>
+          <p>Chirveches Watches es un sitio web de demostración realizado como trabajo final del módulo de JavaScript Avanzado. Los productos, precios, dirección y datos de contacto son ficticios.</p>
+        </div>
+      </div>
+      <p class="pie-inferior">&copy; 2026 Chirveches Watches · Sergio Chirveches · <a href="#aviso-legal">Aviso legal</a></p>
+    </div>
+  </footer>
+</body>
+</html>

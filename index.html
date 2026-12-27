@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chirveches Watches: relojes artesanales, noticias del taller, galería, presupuesto en línea y mapa de contacto.">
+  <title>Inicio | Chirveches Watches</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/noticias.js" defer></script>
+</head>
+<body>
+  <!-- Barra de navegación fija: logo, nombre y página activa resaltada -->
+  <header class="barra-navegacion">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img src="img/logo.svg" alt="Logotipo de Chirveches Watches" width="42" height="42">
+        <span>Chirveches Watches</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html" class="activo" aria-current="page">Inicio</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="presupuesto.html">Presupuesto</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección 1: portada -->
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="contenedor">
+        <div>
+          <span class="etiqueta">Relojería artesanal desde 2021</span>
+          <h1 id="titulo-principal">El tiempo, a tu medida</h1>
+          <p>Diseñamos y montamos a mano relojes de mecanismo automático con materiales seleccionados y garantía de por vida. Cada pieza nace en nuestro taller de Madrid.</p>
+          <p><a class="boton" href="presupuesto.html">Solicitar presupuesto</a></p>
+        </div>
+        <img src="img/banner.svg" alt="Reloj Chirveches sobre fondo azul marino con el lema El tiempo, a tu medida" width="1200" height="420">
+      </div>
+    </section>
+
+    <!-- Sección 2: colección destacada -->
+    <section class="seccion" id="coleccion" aria-labelledby="titulo-coleccion">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2 id="titulo-coleccion">Colección destacada</h2>
+          <p>Tres modelos que resumen nuestra forma de entender la relojería: precisión, sobriedad y detalles duraderos.</p>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta imagen">
+            <img src="img/atlas.svg" alt="Reloj Atlas Clásico de esfera blanca y correa azul marino" width="300" height="400">
+            <h3>Atlas Clásico</h3>
+            <span class="precio">189,00 €</span>
+            <p>Esfera blanca, índices dorados y correa de cuero azul marino.</p>
+          </article>
+          <article class="tarjeta imagen">
+            <img src="img/cronografo.svg" alt="Reloj Cronógrafo Deportivo de esfera azul marino y tres subesferas" width="300" height="400">
+            <h3>Cronógrafo Deportivo</h3>
+            <span class="precio">249,00 €</span>
+            <p>Tres subesferas, caja de acero y resistencia al agua de 10 atmósferas.</p>
+          </article>
+          <article class="tarjeta imagen">
+            <img src="img/limitada.svg" alt="Reloj Edición Limitada 1984 de esfera negra y detalles dorados" width="300" height="400">
+            <h3>Edición Limitada 1984</h3>
+            <span class="precio">399,00 €</span>
+            <p>Cincuenta unidades numeradas con grabado individual en el contrapulpito.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: noticias cargadas por Ajax desde data/noticias.json -->
+    <section class="seccion alt" id="noticias" aria-labelledby="titulo-noticias">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2 id="titulo-noticias">Noticias del taller</h2>
+          <p>Estas noticias se cargan de forma asíncrona mediante Ajax desde el archivo externo <code>data/noticias.json</code>.</p>
+        </div>
+        <div id="lista-noticias"></div>
+      </div>
+    </section>
+
+    <!-- Sección 4: servicios y taller -->
+    <section class="seccion" id="taller" aria-labelledby="titulo-taller">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2 id="titulo-taller">Nuestro taller</h2>
+          <p>Cada reloj pasa por las manos del mismo maestro relojero, desde el ajuste del calibre hasta la última comprobación.</p>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <h3>Montaje a mano</h3>
+            <p>Montamos y regulamos cada calibre uno a uno, con controles de precisión de hasta cinco segundos al día.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Garantía de por vida</h3>
+            <p>Mantenimiento y revisión periódica sin coste para todos los propietarios de un reloj Chirveches.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Personalización</h3>
+            <p>Grabado, elección de correa y estuche a medida para convertir cada pieza en un regalo único.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: invitación a solicitar presupuesto -->
+    <section class="seccion alt" id="invitacion" aria-labelledby="titulo-invitacion">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2 id="titulo-invitacion">¿Buscas un reloj a medida?</h2>
+          <p>Elige modelo, plazo de entrega y extras en nuestro formulario y obtén el importe actualizado al instante.</p>
+          <p><a class="boton" href="presupuesto.html">Calcular mi presupuesto</a> <a class="boton secundario" href="contacto.html">Ver dónde estamos</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página obligatorio: redes sociales, dirección y aviso legal -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-contenido">
+        <div>
+          <h2>Chirveches Watches</h2>
+          <address>
+            Gran Vía, 28<br>
+            28013 Madrid, España<br>
+            <a href="tel:+34911234567">+34&nbsp;911&nbsp;234&nbsp;567</a><br>
+            <a href="mailto:info@chirvecheswatches.es">info@chirvecheswatches.es</a>
+          </address>
+        </div>
+        <div>
+          <h3>Redes sociales</h3>
+          <ul class="redes">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="img/facebook.svg" alt="Logotipo de Facebook" width="26" height="26"></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="img/instagram.svg" alt="Logotipo de Instagram" width="26" height="26"></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="img/youtube.svg" alt="Logotipo de YouTube" width="26" height="26"></a></li>
+          </ul>
+          <p>Síguenos para conocer novedades y ediciones limitadas.</p>
+        </div>
+        <div id="aviso-legal">
+          <h3>Aviso legal</h3>
+          <p>Chirveches Watches es un sitio web de demostración realizado como trabajo final del módulo de JavaScript Avanzado. Los productos, precios, dirección y datos de contacto son ficticios.</p>
+        </div>
+      </div>
+      <p class="pie-inferior">&copy; 2026 Chirveches Watches · Sergio Chirveches · <a href="#aviso-legal">Aviso legal</a></p>
+    </div>
+  </footer>
+</body>
+</html>

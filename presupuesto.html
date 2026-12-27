@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario de contacto y cálculo instantáneo de presupuesto de relojes Chirveches Watches.">
+  <title>Presupuesto | Chirveches Watches</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/presupuesto.js" defer></script>
+</head>
+<body>
+  <!-- Barra de navegación fija: logo, nombre y página activa resaltada -->
+  <header class="barra-navegacion">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img src="img/logo.svg" alt="Logotipo de Chirveches Watches" width="42" height="42">
+        <span>Chirveches Watches</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="presupuesto.html" class="activo" aria-current="page">Presupuesto</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="seccion" aria-labelledby="titulo-presupuesto">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h1 id="titulo-presupuesto">Solicita tu presupuesto</h1>
+          <p>Completa tus datos de contacto y elige producto, plazo y extras. El importe final se recalcula al instante, sin botones ni recarga de página.</p>
+        </div>
+
+        <!-- Formulario dividido en dos partes: contacto y presupuesto -->
+        <form id="formulario-presupuesto" class="formulario" action="#" method="post" novalidate>
+          <fieldset>
+            <legend>1. Datos de contacto</legend>
+            <div class="dos-columnas">
+              <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" maxlength="15" autocomplete="given-name" aria-describedby="ayuda-nombre error-nombre">
+                <span class="ayuda" id="ayuda-nombre">Solo letras, máximo 15 caracteres.</span>
+                <span class="error" id="error-nombre" role="alert"></span>
+              </div>
+              <div class="campo">
+                <label for="apellidos">Apellidos</label>
+                <input type="text" id="apellidos" name="apellidos" maxlength="40" autocomplete="family-name" aria-describedby="ayuda-apellidos error-apellidos">
+                <span class="ayuda" id="ayuda-apellidos">Solo letras, máximo 40 caracteres.</span>
+                <span class="error" id="error-apellidos" role="alert"></span>
+              </div>
+              <div class="campo">
+                <label for="telefono">Teléfono de contacto</label>
+                <input type="tel" id="telefono" name="telefono" inputmode="numeric" maxlength="9" autocomplete="tel" aria-describedby="ayuda-telefono error-telefono">
+                <span class="ayuda" id="ayuda-telefono">Solo números, máximo 9 dígitos.</span>
+                <span class="error" id="error-telefono" role="alert"></span>
+              </div>
+              <div class="campo">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" autocomplete="email" aria-describedby="ayuda-correo error-correo">
+                <span class="ayuda" id="ayuda-correo">Formato: nombre_dominio@empresa.ext</span>
+                <span class="error" id="error-correo" role="alert"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Presupuesto</legend>
+            <div class="campo">
+              <label for="producto">Producto</label>
+              <select id="producto" name="producto" aria-describedby="ayuda-producto">
+                <option value="189" selected>Atlas Clásico — 189,00 €</option>
+                <option value="249">Cronógrafo Deportivo — 249,00 €</option>
+                <option value="279">Chronos Azul — 279,00 €</option>
+                <option value="399">Edición Limitada 1984 — 399,00 €</option>
+              </select>
+              <span class="ayuda" id="ayuda-producto">Elige uno de los cuatro modelos disponibles.</span>
+            </div>
+
+            <div class="campo">
+              <label for="plazo">Plazo de entrega (meses)</label>
+              <input type="number" id="plazo" name="plazo" min="1" max="24" step="1" value="1" aria-describedby="ayuda-plazo error-plazo">
+              <span class="ayuda" id="ayuda-plazo">De 1 a 24 meses: 5% de descuento desde 2 meses, 10% desde 4 meses y 15% desde 7 meses.</span>
+              <span class="error" id="error-plazo" role="alert"></span>
+            </div>
+
+            <div class="campo">
+              <span class="etiqueta-opciones">Extras</span>
+              <ul class="opciones">
+                <li><label><input type="checkbox" name="extra_grabado" value="35"> Grabado personalizado (+35,00 €)</label></li>
+                <li><label><input type="checkbox" name="extra_correa" value="45"> Correa de cuero adicional (+45,00 €)</label></li>
+                <li><label><input type="checkbox" name="extra_estuche" value="60"> Estuche de madera (+60,00 €)</label></li>
+                <li><label><input type="checkbox" name="extra_garantia" value="75"> Ampliación de garantía (+75,00 €)</label></li>
+              </ul>
+            </div>
+
+            <!-- Importe recalculado automáticamente al cambiar cualquier opción -->
+            <p class="resultado-presupuesto">
+              <label for="presupuesto-final">Presupuesto final</label>
+              <output id="presupuesto-final" name="presupuesto-final" for="producto plazo">189,00 €</output>
+              <span class="detalle-descuento" id="detalle-descuento"></span>
+            </p>
+
+            <div class="condiciones">
+              <input type="checkbox" id="condiciones" name="condiciones" aria-describedby="error-condiciones">
+              <label for="condiciones">Acepto las condiciones de privacidad y el tratamiento de mis datos para responder a esta solicitud.</label>
+            </div>
+            <span class="error" id="error-condiciones" role="alert"></span>
+
+            <div class="acciones">
+              <button type="submit" class="boton">Enviar presupuesto</button>
+              <button type="reset" class="boton secundario" id="reset-formulario">Restablecer</button>
+            </div>
+
+            <p class="mensaje-envio" id="mensaje-envio" role="status"></p>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página obligatorio: redes sociales, dirección y aviso legal -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-contenido">
+        <div>
+          <h2>Chirveches Watches</h2>
+          <address>
+            Gran Vía, 28<br>
+            28013 Madrid, España<br>
+            <a href="tel:+34911234567">+34&nbsp;911&nbsp;234&nbsp;567</a><br>
+            <a href="mailto:info@chirvecheswatches.es">info@chirvecheswatches.es</a>
+          </address>
+        </div>
+        <div>
+          <h3>Redes sociales</h3>
+          <ul class="redes">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="img/facebook.svg" alt="Logotipo de Facebook" width="26" height="26"></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="img/instagram.svg" alt="Logotipo de Instagram" width="26" height="26"></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="img/youtube.svg" alt="Logotipo de YouTube" width="26" height="26"></a></li>
+          </ul>
+          <p>Síguenos para conocer novedades y ediciones limitadas.</p>
+        </div>
+        <div id="aviso-legal">
+          <h3>Aviso legal</h3>
+          <p>Chirveches Watches es un sitio web de demostración realizado como trabajo final del módulo de JavaScript Avanzado. Los productos, precios, dirección y datos de contacto son ficticios.</p>
+        </div>
+      </div>
+      <p class="pie-inferior">&copy; 2026 Chirveches Watches · Sergio Chirveches · <a href="#aviso-legal">Aviso legal</a></p>
+    </div>
+  </footer>
+</body>
+</html>
